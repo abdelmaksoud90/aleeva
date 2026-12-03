@@ -163,3 +163,28 @@ create policy "customers delete public" on public.customers
 drop policy if exists "settings write public" on public.settings;
 create policy "settings write public" on public.settings
   for all using (true) with check (true);
+
+-- Product image Storage -----------------------------------------------------
+-- Public bucket "product-images": the site tries to upload product photos
+-- here first (Supabase Storage) and falls back to a downscaled data URL in
+-- the product row if the bucket does not exist yet. Run this section once
+-- (it is idempotent) to enable real Storage uploads.
+insert into storage.buckets (id, name, public)
+values ('product-images', 'product-images', true)
+on conflict (id) do nothing;
+
+drop policy if exists "product images public read" on storage.objects;
+create policy "product images public read" on storage.objects
+  for select using (bucket_id = 'product-images');
+
+drop policy if exists "product images anon upload" on storage.objects;
+create policy "product images anon upload" on storage.objects
+  for insert with check (bucket_id = 'product-images');
+
+drop policy if exists "product images anon update" on storage.objects;
+create policy "product images anon update" on storage.objects
+  for update using (bucket_id = 'product-images') with check (bucket_id = 'product-images');
+
+drop policy if exists "product images anon delete" on storage.objects;
+create policy "product images anon delete" on storage.objects
+  for delete using (bucket_id = 'product-images');
