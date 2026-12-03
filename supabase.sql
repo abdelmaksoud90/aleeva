@@ -92,6 +92,13 @@ create table if not exists public.settings (
   updated_at timestamptz not null default now()
 );
 
+-- Admin credentials (persisted login): SHA-256 hashes only, never plain text.
+-- Added by the 2026-12-03 fix: the admin password / security question set on
+-- first open are saved here (settings id=1) so login survives page reloads.
+alter table public.settings add column if not exists admin_password_hash text;
+alter table public.settings add column if not exists admin_security_question text;
+alter table public.settings add column if not exists admin_security_answer_hash text;
+
 insert into public.settings
   (id, whatsapp, instapay, delivery_fee, free_shipping_threshold, banner, about, instagram, facebook, faq)
 values
@@ -144,6 +151,14 @@ create policy "orders write public" on public.orders
 drop policy if exists "coupons write public" on public.coupons;
 create policy "coupons write public" on public.coupons
   for all using (true) with check (true);
+
+drop policy if exists "orders delete public" on public.orders;
+create policy "orders delete public" on public.orders
+  for delete using (true);
+
+drop policy if exists "customers delete public" on public.customers;
+create policy "customers delete public" on public.customers
+  for delete using (true);
 
 drop policy if exists "settings write public" on public.settings;
 create policy "settings write public" on public.settings
