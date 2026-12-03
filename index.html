@@ -470,6 +470,9 @@
       .admin-lock{ background:none; border:none; color:var(--ivory-dim); opacity:.45; cursor:pointer; padding:.2rem .45rem; line-height:1; display:inline-flex; align-items:center; }
       .admin-lock svg{ width:.8rem; height:.8rem; display:block; }
       .admin-lock:hover{ opacity:1; color:var(--gold); }
+      .brandmark .byline{ display:block; font-size:.58rem; letter-spacing:.14em; color:var(--ivory-dim); font-family:"Montserrat",sans-serif; margin-top:.25rem; }
+      .credit-by{ display:flex; flex-direction:column; gap:.45rem; align-items:center; text-align:center; width:100%; }
+      .credit-by .credit-line{ font-family:"Montserrat",sans-serif; font-weight:700; font-size:clamp(.62rem,2.4vw,.85rem); letter-spacing:.14em; color:var(--gold); line-height:1.2; white-space:nowrap; }
       [dir="ltr"] body{ font-family:"Montserrat","Almarai",system-ui,sans-serif; line-height:1.6; }
       [dir="ltr"] .latin{ letter-spacing:.1em; }
 
@@ -491,6 +494,7 @@
           <span>
             <span class="word">ALEEVA</span>
             <span class="sub">MORE THAN PETS. MORE THAN CARE.</span>
+            <span class="byline">Designed &amp; Built by Eng. Ahmed AbdelMaksoud</span>
           </span>
         </a>
         <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" data-i18n-aria="فتح القائمة" data-i18n-aria="فتح القائمة" data-i18n-aria="فتح القائمة" data-i18n-aria="فتح القائمة" data-i18n-aria="فتح القائمة" data-i18n-aria="فتح القائمة" aria-expanded="false">
@@ -700,7 +704,7 @@
       <div class="foot-bottom">
         <span data-i18n="© 2026 ALEEVA — كل الحقوق محفوظة.">© 2026 ALEEVA — كل الحقوق محفوظة.</span>
         
-        <span style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-start"><span class="mont" style="letter-spacing:.18em;font-size:.72rem">Designed &amp; Built by Eng. Ahmed AbdelMaksoud</span><a class="btn btn-gold" href="tel:+201202224118" style="padding:.45rem 1.2rem;min-height:2.25rem">📞 01202224118</a></span>
+        <span class="credit-by"><span class="credit-line">Designed &amp; Built by Eng. Ahmed AbdelMaksoud</span><a class="btn btn-gold" href="tel:+201202224118" style="padding:.45rem 1.2rem;min-height:2.25rem">📞 01202224118</a></span>
         <button type="button" class="admin-lock" id="adminOpenLock" aria-label="Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
       </div>
     </footer>
