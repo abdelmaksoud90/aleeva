@@ -13,6 +13,11 @@
  *
  * No dependencies. Run with:  node build.js   (or: npm run build)
  * Vercel runs this automatically via the buildCommand in vercel.json.
+ *
+ * Also decodes og-image.jpg.b64 into og-image.jpg (the WhatsApp/social
+ * preview image). The .jpg itself is binary and cannot travel through the
+ * GitHub snapshot push, so only the base64 text file is committed; the
+ * build regenerates the .jpg on every deploy, locally and on Vercel.
  */
 const fs = require("fs");
 const path = require("path");
@@ -22,6 +27,16 @@ const anonKey =
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || "";
 
 const dir = __dirname;
+
+// WhatsApp / Open Graph preview image (see note above).
+const ogB64Path = path.join(dir, "og-image.jpg.b64");
+const ogJpgPath = path.join(dir, "og-image.jpg");
+if (fs.existsSync(ogB64Path)) {
+  const b64 = fs.readFileSync(ogB64Path, "utf8").replace(/\s+/g, "");
+  fs.writeFileSync(ogJpgPath, Buffer.from(b64, "base64"));
+  console.log("build.js: og-image.jpg regenerated (" + fs.statSync(ogJpgPath).size + " bytes).");
+}
+
 const templatePath = path.join(dir, "config.example.js");
 const outPath = path.join(dir, "config.js");
 
